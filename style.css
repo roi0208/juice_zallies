@@ -1,0 +1,406 @@
+/* =============================================== */
+/* VARIABEL GLOBAL DAN PENGATURAN DASAR
+/* =============================================== */
+:root {
+  --accent: #ff6b6b;
+  --muted: #6b7280;
+  --bg: #fff;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  background: url('background.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+  color: #111;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1; /* Ini adalah kuncinya */
+  
+  /* Ini opsional, tapi rapi: */
+  /* Memberi jarak pada konten utama */
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+/* Lapisan transparansi */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.822);
+  z-index: -1;
+}
+
+/* =============================================== */
+/* HEADER DAN NAVIGASI
+/* =============================================== */
+header {
+  /* 1. Warna kembali ke HIJAU ASLI Anda */
+  background: #3aff9c; 
+  
+  /* 2. Warna teks HARUS HITAM agar terbaca di atas hijau neon */
+  color: #000000; 
+  
+  padding: 16px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  /* 3. Logo di kiri, Navigasi di kanan */
+  justify-content: space-between; 
+  flex-wrap: wrap; /* Izinkan turun ke bawah jika layar terlalu kecil */
+  /* TAMBAHKAN BARIS INI UNTUK MEMBERI JARAK */
+  /* padding: 0 16px; */
+}
+
+/* 1. Logo di kiri */
+.header-logo {
+  /* Hapus style teks (font-size, dll) */
+  text-decoration: none;
+  display: flex; /* Penting agar gambar pas */
+  align-items: center;
+}
+
+/* Tambahkan style ini untuk GAMBAR di dalam logo */
+.header-logo img {
+  height: 40px;  /* Sesuaikan ukuran ini (misal 40px) */
+  width: auto;   /* Biar proporsional */
+  border-radius: 8px; /* Opsional: agar sudutnya membulat */
+  
+  /* Pastikan gambar tidak terpengaruh oleh style teks */
+  color: initial; 
+  font-size: initial;
+  font-weight: initial;
+}
+
+/* Style untuk TEKS di samping logo */
+.header-logo span {
+  font-size: 24px;   /* Ukuran teks (sesuaikan jika perlu) */
+  font-weight: 700;  /* Bold */
+  color: #000000;     /* Teks Hitam (agar kontras dgn hijau) */
+  margin-left: 12px; /* Jarak antara logo dan teks */
+}
+
+/* 2. Navigasi di kanan */
+.header-nav-center {
+  display: flex;
+  gap: 5px; /* Saya perkecil jaraknya sedikit */
+  align-items: center;
+}
+.header-nav-center a {
+  color: #000000; /* Teks Hitam */
+  text-decoration: none;
+  font-weight: 500;
+  
+  /* UBAH INI: 
+    - Tambahkan padding kiri-kanan (16px)
+    - Tambahkan border-radius (6px) agar membulat
+  */
+  padding: 8px 16px;
+  border-radius: 6px;
+  
+  /* Hapus style border-bottom */
+  border-bottom: 2px solid transparent;
+  
+  /* Transisi untuk background agar lebih halus */
+  transition: background-color 0.2s, color 0.2s;
+}
+.header-nav-center a:hover {
+  /* UBAH INI: 
+    - Ganti hover jadi background abu-abu tipis 
+  */
+  background-color: rgba(0, 0, 0, 0.1);
+  border-bottom-color: transparent; /* Matikan border hover */
+}
+.header-nav-center a.active {
+  /* UBAH INI (SESUAI PERMINTAAN ANDA): 
+    - Background hijau solid
+    - Teks putih
+  */
+  background-color: #00cc44; /* Hijau yang lebih gelap (dari style lama Anda) */
+  color: #ffffff; /* Teks putih */
+  font-weight: 700;
+  border-bottom-color: transparent; /* Matikan border aktif */
+}
+
+/* 4. Sembunyikan semua elemen header LAMA */
+header h1, header p.lead, .nav-links, .brand, .logo {
+  display: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* =============================================== */
+/* KONTEN UTAMA (KARTU, MENU, DLL)
+/* =============================================== */
+.container {
+  max-width: 1300px;  /* Batas lebar konten maks */
+  margin-left: auto;   /* Otomatis center */
+  margin-right: auto;  /* Otomatis center */
+  padding-left: 10px;  /* Jarak tepi kiri 16px */
+  padding-right: 10px; /* Jarak tepi kanan 16px */
+}
+
+.card {
+  background: rgba(255, 255, 255, 0);
+  box-shadow: none;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* --- Filter Kategori dan Pencarian --- */
+.tabs {
+  position: relative; /* KUNCI: Menjadi acuan untuk elemen absolute di dalamnya */
+  display: flex;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 16px;
+  flex-grow: 1; /* Biarkan tab mengambil sisa ruang */
+  transition: opacity 0.3s ease;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6b7280;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-bottom 0.2s;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: #22c55e;
+  border-bottom: 3px solid #22c55e;
+}
+
+/* --- LOGIKA BARU UNTUK PENCARIAN MENUTUPI --- */
+.search-container {
+  display: flex;
+  align-items: center;
+}
+
+.search-icon-btn {
+  background: none;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+  z-index: 10; /* Pastikan ikon selalu bisa diklik */
+  color: #6b7280;
+}
+
+#searchInput {
+  position: absolute; /* KUNCI: Keluar dari alur normal */
+  top: 50%;
+  right: 40px; /* Posisi awal di belakang ikon */
+  transform: translateY(-50%);
+  
+  border: none;
+  border-radius: 8px;
+  background-color: white;
+  height: 90%;
+  
+  /* Sembunyikan secara default */
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  
+  transition: all 0.4s ease;
+}
+
+/* Saat container .tabs memiliki class .search-active */
+.tabs.search-active .category-tabs {
+  opacity: 0; /* Sembunyikan tab kategori */
+  pointer-events: none;
+}
+
+.tabs.search-active #searchInput {
+  width: calc(100% - 50px); /* Lebarkan input untuk menutupi */
+  opacity: 1;
+  pointer-events: auto;
+  padding: 8px 12px;
+}
+
+/* --- Grid Menu --- */
+.menu-grid {
+  display: grid; /* <-- TAMBAHKAN KEMBALI BARIS INI */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* <- Kembalikan ke auto-fit untuk desktop */
+  gap: 16px;
+}
+
+.tabs {
+    flex-wrap: nowrap; /* Pastikan tab dan ikon search tidak turun baris */
+  }
+
+  .category-tabs {
+    /* Biarkan tab kategori bisa di-scroll jika tidak muat */
+    flex-shrink: 1;
+    overflow-x: auto;
+    
+    /* Sembunyikan scrollbar-nya agar terlihat bersih */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .category-tabs::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari, and Opera */
+  }
+
+.menu-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 10px;
+}
+
+.card-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+}
+
+.card-info .price {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* =============================================== */
+/* HALAMAN LOKASI & KONTAK
+/* =============================================== */
+.map {
+  height: 350px; /* Saya perbesar tingginya (dari 220px) */
+  border-radius: 12px; /* Samakan dengan radius card */
+  overflow: hidden;
+  
+  /* Tambahkan shadow agar serasi dengan card */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: rgb(0, 192, 32);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #e14b2b;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cp {
+  background: #f3f4f6;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* =============================================== */
+/* FOOTER
+/* =============================================== */
+footer {
+  /* 1. Background hijau, sama seperti header */
+  background: #3aff9c; 
+  
+  /* 2. Teks warna hitam agar terbaca (kontras) */
+  color: #000000; 
+  
+  padding: 20px 16px; /* Jarak atas/bawah & kiri/kanan */
+  text-align: center;
+  font-size: 14px;
+  
+  /* 3. Hapus margin-top (dari perbaikan sticky footer) */
+  margin-top: 0; 
+}
+
+/* =============================================== */
+/* RESPONSIVE DESIGN (MOBILE)
+/* =============================================== */
+@media (max-width: 600px) {
+  header .container {
+     /* Di HP, logo akan di atas, nav di bawahnya */
+     flex-direction: column;
+     align-items: flex-start;
+     gap: 12px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+  
+  .header-nav-center {
+    /* Buat nav-nya bisa di-scroll horizontal */
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px; /* ruang untuk scrollbar */
+    gap: 10px;
+    
+    /* Hapus style dari versi desktop */
+    justify-content: flex-start;
+  }
+  
+  .header-nav-center a {
+    white-space: nowrap; /* Pastikan link tidak terpotong */
+  }
+}

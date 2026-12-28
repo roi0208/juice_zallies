@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juice Zallies - Menu & Harga</title>
+  <link rel="stylesheet" href="style.css?v=6"> <!-- Versi dinaikkan -->
+</head>
+<body>
+  <header>
+  <div class="container">
+
+    <a href="index.html" class="header-logo">
+      <img src="logo.jpg" alt="Juice Zallies Logo">
+      <span>Juice Zallies</span> </a>
+    
+    <nav class="header-nav-center">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="lokasi.html">Location</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  </div>
+  </header>
+
+  <main>
+    <div class="container">
+    <section class="card" style="margin-top:20px">
+      
+      <!-- KONTROL FILTER DAN PENCARIAN -->
+      <div class="tabs">
+        <!-- Tab Kategori -->
+        <div class="category-tabs">
+            <button class="tab active" data-category="cemilan">Cemilan</button>
+            <button class="tab" data-category="minuman">Minuman</button>
+            <button class="tab" data-category="jus">Jus Buah</button>
+        </div>
+
+        <!-- Kolom Pencarian -->
+        <div class="search-container">
+          <input type="text" id="searchInput" placeholder="Cari menu...">
+          <button id="searchToggle" class="search-icon-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- GRID UNTUK SEMUA ITEM MENU -->
+      <div class="menu-grid" style="margin-top:16px">
+        
+        <!-- Cemilan -->
+        <div class="menu-card" data-category="cemilan">
+          <img src="ote-ote.jpeg" alt="Ote-ote">
+          <div class="card-info">
+            <h3 class="menu-title">Ote-ote</h3>
+            <p class="price">Rp1.000,00</p>
+          </div>
+        </div>
+        <!-- ... sisa item cemilan ... -->
+        <div class="menu-card" data-category="cemilan">
+          <img src="pisang-goreng.jpeg" alt="Pisang Goreng">
+          <div class="card-info">
+            <h3 class="menu-title">Pisang Goreng</h3>
+            <p class="price">Rp1.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="cemilan">
+          <img src="tempe-goreng.jpeg" alt="Tempe Goreng">
+          <div class="card-info">
+            <h3 class="menu-title">Tempe Goreng</h3>
+            <p class="price">Rp1.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="cemilan">
+          <img src="piscok.jpg" alt="Piscok">
+          <div class="card-info">
+            <h3 class="menu-title">Piscok</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+ 
+        <!-- Minuman -->
+        <div class="menu-card" data-category="minuman">
+          <img src="kolang-kaling.jpeg" alt="kolang-kaling">
+          <div class="card-info">
+            <h3 class="menu-title">kolang-kaling</h3>
+            <p class="price">Rp6.000,00</p>
+          </div>
+        </div>
+        <!-- ... sisa item minuman ... -->
+         <div class="menu-card" data-category="minuman">
+          <img src="es-teler.jpg" alt="es-teler">
+          <div class="card-info">
+            <h3 class="menu-title">Es Teler Large</h3>
+            <p class="price">Rp11.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="es-teler-medium.jpeg" alt="es-teler-medium">
+          <div class="card-info">
+            <h3 class="menu-title">Es Teler Medium</h3>
+            <p class="price">Rp9.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="chocolatos.jpeg" alt="chocolatos">
+          <div class="card-info">
+            <h3 class="menu-title">Chocolatos Special</h3>
+            <p class="price">Rp6.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="chocolatos.jpeg" alt="chocolatos">
+          <div class="card-info">
+            <h3 class="menu-title">Chocolatos Biasa</h3>
+            <p class="price">Rp5.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="pop-ice.jpg" alt="pop-ice">
+          <div class="card-info">
+            <h3 class="menu-title">Pop Ice Spesial</h3>
+            <p class="price">Rp5.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="pop-ice-biasa.jpg" alt="pop-ice">
+          <div class="card-info">
+            <h3 class="menu-title">Pop Ice</h3>
+            <p class="price">Rp4.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="drink-beng-beng.jpg" alt="drink-beng-beng">
+          <div class="card-info">
+            <h3 class="menu-title">Drink Beng-beng</h3>
+            <p class="price">Rp5.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="good-day-cappuccino.jpg" alt="good-day-cappuccino">
+          <div class="card-info">
+            <h3 class="menu-title">Good Day Cappuccino</h3>
+            <p class="price">Rp5.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="oreo.jpeg" alt="oreo">
+          <div class="card-info">
+            <h3 class="menu-title">Oreo</h3>
+            <p class="price">Rp6.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="oreo-spesial.jpeg" alt="oreo-spesial">
+          <div class="card-info">
+            <h3 class="menu-title">Oreo Spesial</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="milo.jpg" alt="milo">
+          <div class="card-info">
+            <h3 class="menu-title">Milo</h3>
+            <p class="price">Rp6.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="minuman">
+          <img src="milo-spesial.webp" alt="milo-spesial">
+          <div class="card-info">
+            <h3 class="menu-title">Milo Spesial</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+ 
+        <!-- Jus Buah Segar (dan seterusnya) -->
+        <div class="menu-card" data-category="jus">
+          <img src="jus-alpukad.jpeg" alt="jus-alpukad">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Alpukad</h3>
+            <p class="price">Rp13.000,00</p>
+          </div>
+        </div>
+        <!-- ... sisa item jus lainnya ... -->
+        <div class="menu-card" data-category="jus">
+          <img src="jus-mangga.jpeg" alt="jus-mangga">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Mangga</h3>
+            <p class="price">Rp8.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-apel.jpeg" alt="jus-apel">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Apel</h3>
+            <p class="price">Rp8.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-stroberi.jpeg" alt="jus-stroberi">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Stroberi</h3>
+            <p class="price">Rp8.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-buah-naga.jpeg" alt="jus-buah-naga">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Buah Naga</h3>
+            <p class="price">Rp8.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus3in1.jpg" alt="jus3in1">
+          <div class="card-info">
+            <h3 class="menu-title">Jus 3 in 1</h3>
+            <p class="price">Rp8.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-melon.jpeg" alt="jus-melon">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Melon</h3>
+            <p class="price">Rp8.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-leci.jpeg" alt="jus-leci">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Leci</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-sirsak.jpeg" alt="jus-sirsak">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Sirsak</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-nanas.jpeg" alt="jus-nanas">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Nanas</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-wortel.jpeg" alt="jus-wortel">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Wortel</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-tomat.jpeg" alt="jus-tomat">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Tomat</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-jambu.jpeg" alt="jus-jambu">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Jambu</h3>
+            <p class="price">Rp7.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-pir.jpeg" alt="jus-pir">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Pir</h3>
+            <p class="price">Rp5.000,00</p>
+          </div>
+        </div>
+        <div class="menu-card" data-category="jus">
+          <img src="jus-jeruk.jpeg" alt="jus-jeruk">
+          <div class="card-info">
+            <h3 class="menu-title">Jus Jeruk</h3>
+            <p class="price">Rp5.000,00</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    </div>
+  </main>
+  
+  <footer>
+    &copy; 2025 Juice Zallies — Semua hak dilindungi.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabsContainer = document.querySelector('.tabs'); // Target container utama
+      const searchInput = document.getElementById('searchInput');
+      const searchToggle = document.getElementById('searchToggle');
+      const categoryTabs = document.querySelectorAll('.tab');
+      const menuCards = document.querySelectorAll('.menu-card');
+      
+      let activeCategory = 'cemilan'; 
+
+      // --- LOGIKA BARU UNTUK MEMBUKA/TUTUP SEARCH BAR ---
+      searchToggle.addEventListener('click', () => {
+        // Toggle class di container utama, bukan di input
+        tabsContainer.classList.toggle('search-active'); 
+        if (tabsContainer.classList.contains('search-active')) {
+          searchInput.focus();
+        }
+      });
+
+      // Fungsi utama untuk memfilter item
+      function filterItems() {
+        const searchText = searchInput.value.toLowerCase();
+        menuCards.forEach(card => {
+          const cardCategory = card.dataset.category;
+          const cardTitle = card.querySelector('.menu-title').textContent.toLowerCase();
+          const categoryMatch = activeCategory === 'all' || cardCategory === activeCategory;
+          const searchMatch = cardTitle.includes(searchText);
+
+          if (categoryMatch && searchMatch) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      // Event listener untuk tab kategori
+      categoryTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          categoryTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeCategory = tab.dataset.category;
+          filterItems();
+        });
+      });
+
+      // Event listener untuk input pencarian
+      searchInput.addEventListener('keyup', filterItems);
+
+      // Panggil filterItems() saat halaman dimuat
+      filterItems();
+    });
+  </script>
+
+</body>
+</html>
